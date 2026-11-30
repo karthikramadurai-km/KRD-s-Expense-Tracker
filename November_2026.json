@@ -644,7 +644,7 @@
     "description": "Flower",
     "amount": 50,
     "method": "gpay",
-    "done": false,
+    "done": true,
     "created_at": "2026-11-24T13:02:48.080Z"
   },
   {
