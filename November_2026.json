@@ -732,7 +732,7 @@
     "description": "AOT Ticket",
     "amount": 200,
     "method": "cash",
-    "done": false,
+    "done": true,
     "created_at": "2026-11-28T09:31:02.802Z"
   },
   {
