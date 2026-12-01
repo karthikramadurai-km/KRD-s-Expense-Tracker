@@ -6,5 +6,13 @@
     "method": "cash",
     "done": false,
     "created_at": "2026-12-01T07:06:57.750Z"
+  },
+  {
+    "id": 1796118320506.797,
+    "description": "Fruits",
+    "amount": 80,
+    "method": "cash",
+    "done": false,
+    "created_at": "2026-12-01T09:45:20.500Z"
   }
 ]
