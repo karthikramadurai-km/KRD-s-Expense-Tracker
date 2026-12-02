@@ -30,5 +30,13 @@
     "method": "cash",
     "done": false,
     "created_at": "2026-12-02T07:38:41.800Z"
+  },
+  {
+    "id": 1796200909697.3855,
+    "description": "Shirt Fitting Mentex",
+    "amount": 80,
+    "method": "cash",
+    "done": false,
+    "created_at": "2026-12-02T08:41:49.692Z"
   }
 ]
