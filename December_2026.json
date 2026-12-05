@@ -118,5 +118,13 @@
     "method": "cash",
     "done": false,
     "created_at": "2026-12-05T05:28:25.578Z"
+  },
+  {
+    "id": 1796448512125.185,
+    "description": "water bottle",
+    "amount": 10,
+    "method": "gpay",
+    "done": false,
+    "created_at": "2026-12-05T05:28:32.125Z"
   }
 ]
