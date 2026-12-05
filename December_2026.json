@@ -4,7 +4,7 @@
     "description": "Tea",
     "amount": 15,
     "method": "cash",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-01T07:06:57.750Z"
   },
   {
@@ -12,7 +12,7 @@
     "description": "Fruits",
     "amount": 80,
     "method": "cash",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-01T09:45:20.500Z"
   },
   {
@@ -20,7 +20,7 @@
     "description": "Gurkha",
     "amount": 50,
     "method": "cash",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-02T04:49:07.076Z"
   },
   {
@@ -28,7 +28,7 @@
     "description": "ToothPaste",
     "amount": 207,
     "method": "gpay",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-02T07:38:41.800Z"
   },
   {
@@ -36,7 +36,7 @@
     "description": "Shirt Fitting Mentex",
     "amount": 80,
     "method": "cash",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-02T08:41:49.692Z"
   },
   {
@@ -44,7 +44,7 @@
     "description": "Rice",
     "amount": 450,
     "method": "cash",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-02T10:52:18.338Z"
   },
   {
@@ -52,7 +52,7 @@
     "description": "Tea",
     "amount": 15,
     "method": "cash",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-02T14:21:22.303Z"
   },
   {
@@ -60,7 +60,7 @@
     "description": "leaf",
     "amount": 10,
     "method": "cash",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-03T05:56:52.268Z"
   },
   {
@@ -68,7 +68,7 @@
     "description": "water wash",
     "amount": 150,
     "method": "cash",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-03T06:26:44.446Z"
   },
   {
@@ -76,7 +76,7 @@
     "description": "mosquito bat",
     "amount": 745,
     "method": "gpay",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-03T07:45:10.739Z"
   },
   {
@@ -84,7 +84,7 @@
     "description": "tea",
     "amount": 15,
     "method": "cash",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-03T14:36:45.099Z"
   },
   {
@@ -92,7 +92,7 @@
     "description": "vegetable",
     "amount": 70,
     "method": "cash",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-04T05:33:47.982Z"
   },
   {
@@ -100,7 +100,7 @@
     "description": "tea",
     "amount": 15,
     "method": "cash",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-04T16:18:23.761Z"
   },
   {
@@ -108,7 +108,7 @@
     "description": "kalidasa Parker refill",
     "amount": 295,
     "method": "gpay",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-04T16:18:34.277Z"
   },
   {
@@ -116,7 +116,7 @@
     "description": "Makkal Kavalan",
     "amount": 200,
     "method": "cash",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-05T05:28:25.578Z"
   },
   {
@@ -124,7 +124,7 @@
     "description": "water bottle",
     "amount": 10,
     "method": "gpay",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-05T05:28:32.125Z"
   },
   {
@@ -132,7 +132,7 @@
     "description": "makkal kagalan parking",
     "amount": 20,
     "method": "gpay",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-05T05:28:39.879Z"
   },
   {
@@ -140,7 +140,7 @@
     "description": "Honey",
     "amount": 258,
     "method": "gpay",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-05T05:29:00.714Z"
   },
   {
@@ -148,7 +148,7 @@
     "description": "pop corn",
     "amount": 140,
     "method": "cash",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-05T06:51:38.618Z"
   },
   {
@@ -156,7 +156,7 @@
     "description": "dress",
     "amount": 1376,
     "method": "gpay",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-05T08:25:24.609Z"
   },
   {
@@ -164,7 +164,7 @@
     "description": "nighty",
     "amount": 1000,
     "method": "gpay",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-05T10:14:57.275Z"
   },
   {
@@ -172,7 +172,7 @@
     "description": "ammu salary",
     "amount": 15000,
     "method": "gpay",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-05T11:07:35.002Z"
   },
   {
@@ -180,7 +180,7 @@
     "description": "Groceries",
     "amount": 2659,
     "method": "gpay",
-    "done": false,
+    "done": true,
     "created_at": "2026-12-05T11:16:11.831Z"
   }
 ]
