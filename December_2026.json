@@ -142,5 +142,13 @@
     "method": "gpay",
     "done": false,
     "created_at": "2026-12-05T05:29:00.714Z"
+  },
+  {
+    "id": 1796453498618.8867,
+    "description": "pop corn",
+    "amount": 140,
+    "method": "cash",
+    "done": false,
+    "created_at": "2026-12-05T06:51:38.618Z"
   }
 ]
