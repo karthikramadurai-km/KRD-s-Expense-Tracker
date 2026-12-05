@@ -182,5 +182,13 @@
     "method": "gpay",
     "done": true,
     "created_at": "2026-12-05T11:16:11.831Z"
+  },
+  {
+    "id": 1796480760770.742,
+    "description": "snacks",
+    "amount": 105,
+    "method": "cash",
+    "done": false,
+    "created_at": "2026-12-05T14:26:00.767Z"
   }
 ]
