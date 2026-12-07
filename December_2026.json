@@ -254,5 +254,13 @@
     "method": "cash",
     "done": false,
     "created_at": "2026-12-07T14:31:48.830Z"
+  },
+  {
+    "id": 1796654037454.6282,
+    "description": "Tea",
+    "amount": 15,
+    "method": "cash",
+    "done": false,
+    "created_at": "2026-12-07T14:33:57.454Z"
   }
 ]
