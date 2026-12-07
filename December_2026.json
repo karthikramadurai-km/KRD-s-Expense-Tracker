@@ -246,5 +246,13 @@
     "method": "gpay",
     "done": false,
     "created_at": "2026-12-07T09:03:00.088Z"
+  },
+  {
+    "id": 1796653908835.8645,
+    "description": "Groceries",
+    "amount": 259,
+    "method": "cash",
+    "done": false,
+    "created_at": "2026-12-07T14:31:48.830Z"
   }
 ]
