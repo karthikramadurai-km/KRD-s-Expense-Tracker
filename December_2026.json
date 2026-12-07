@@ -262,5 +262,13 @@
     "method": "cash",
     "done": false,
     "created_at": "2026-12-07T14:33:57.454Z"
+  },
+  {
+    "id": 1796654674872.1465,
+    "description": "Pooondu",
+    "amount": 100,
+    "method": "cash",
+    "done": false,
+    "created_at": "2026-12-07T14:44:34.872Z"
   }
 ]
