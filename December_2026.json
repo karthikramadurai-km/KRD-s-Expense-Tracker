@@ -270,5 +270,13 @@
     "method": "cash",
     "done": false,
     "created_at": "2026-12-07T14:44:34.872Z"
+  },
+  {
+    "id": 1796654681326.8418,
+    "description": "banana",
+    "amount": 20,
+    "method": "cash",
+    "done": false,
+    "created_at": "2026-12-07T14:44:41.326Z"
   }
 ]
