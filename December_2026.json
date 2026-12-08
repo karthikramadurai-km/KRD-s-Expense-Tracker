@@ -278,5 +278,13 @@
     "method": "cash",
     "done": false,
     "created_at": "2026-12-07T14:44:41.326Z"
+  },
+  {
+    "id": 1796715842170.2231,
+    "description": "Dry Fruits",
+    "amount": 449,
+    "method": "gpay",
+    "done": false,
+    "created_at": "2026-12-08T07:44:02.170Z"
   }
 ]
