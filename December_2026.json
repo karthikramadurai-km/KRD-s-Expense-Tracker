@@ -302,5 +302,13 @@
     "method": "gpay",
     "done": false,
     "created_at": "2026-12-08T14:22:22.208Z"
+  },
+  {
+    "id": 1796741089493.5283,
+    "description": "tea",
+    "amount": 15,
+    "method": "cash",
+    "done": false,
+    "created_at": "2026-12-08T14:44:49.487Z"
   }
 ]
