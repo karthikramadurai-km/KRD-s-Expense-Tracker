@@ -288,14 +288,6 @@
     "created_at": "2026-12-08T07:44:02.170Z"
   },
   {
-    "id": 1796718221444.5225,
-    "description": "Sujatha",
-    "amount": 500,
-    "method": "gpay",
-    "done": true,
-    "created_at": "2026-12-08T08:23:41.441Z"
-  },
-  {
     "id": 1796739742209.1672,
     "description": "Ammu Shampoo",
     "amount": 434,
