@@ -417,6 +417,16 @@ body::after {
   opacity: 0.7;
 }
 
+.list-tools { display:flex; align-items:center; gap:8px; }
+.bulk-done-btn { min-height:32px; padding:0 10px; border:1px solid var(--border2); border-radius:9px; color:var(--theme-button-text); background:var(--theme-button); font-size:11px; font-weight:700; cursor:pointer; }
+.bulk-done-btn:disabled { opacity:.45; cursor:default; }
+.bulk-done-btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.select-all-btn { min-height:32px; padding:0 9px; border:1px solid var(--border2); border-radius:9px; color:var(--text2); background:var(--glass); font-size:11px; font-weight:700; cursor:pointer; }
+.select-all-btn[hidden] { display:none; }
+.row-select { width:16px; height:16px; accent-color:var(--accent); flex-shrink:0; }
+#expenseList .row-select { display:none; }
+#expenseList.bulk-selection-mode .row-select { display:block !important; }
+#expenseList.bulk-selection-mode .row-select { outline:2px solid var(--accent); outline-offset:2px; }
 .list-count {
   font-size: 12px;
   color: var(--text2);
@@ -838,6 +848,11 @@ button, input, textarea, select { font-family: var(--font-ui); }
 .month-input:focus-visible, .new-month-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .new-month-btn { min-height: 40px; padding: 0 12px; flex-shrink: 0; color: #061526; background: linear-gradient(135deg, #8bd0ff, #438ff0); border: 1px solid rgba(170,220,255,0.46); border-radius: 10px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; box-shadow: 0 5px 18px rgba(55,140,230,0.25), inset 0 1px 0 rgba(255,255,255,0.32); }
 .new-month-btn:active { transform: scale(0.97); }
+.export-month-btn { width:38px; height:38px; min-width:38px; padding:0; display:grid; place-items:center; flex-shrink:0; color:var(--accent); background:linear-gradient(145deg,rgba(255,255,255,0.19),rgba(255,255,255,0.035)),linear-gradient(135deg,var(--glass2),rgba(255,255,255,0.035)); border:1px solid rgba(255,255,255,0.25); border-radius:11px; cursor:pointer; backdrop-filter:blur(22px) saturate(180%); -webkit-backdrop-filter:blur(22px) saturate(180%); box-shadow:0 6px 16px rgba(0,0,0,0.28),0 0 15px var(--theme-glow-b),inset 0 1px 0 rgba(255,255,255,0.28); }
+.export-month-btn svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.export-month-btn:hover { border-color:var(--accent); box-shadow:0 6px 18px var(--theme-shadow),0 0 14px var(--theme-glow-a),inset 0 1px 0 rgba(255,255,255,0.3); }
+.export-month-btn:active { transform:scale(0.95); }
+.export-month-btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 .month-status { display: flex; align-items: center; margin: 0 16px 16px; padding: 11px 13px; color: var(--text2); background: rgba(74,163,255,0.08); border: 1px solid var(--border2); border-radius: 12px; font-size: 12px; line-height: 1.45; }
 .month-status[data-state="missing"] { color: #d4e9ff; background: rgba(44,116,190,0.16); border-color: rgba(105,177,255,0.35); }
 .month-status[data-state="error"] { color: #ffd1d1; background: rgba(255,82,82,0.08); border-color: rgba(255,82,82,0.30); }
@@ -1006,6 +1021,9 @@ body::after { background:radial-gradient(circle,var(--theme-dot) 0.9px,transpare
           <input class="month-input" id="monthPicker" type="month" aria-label="Select expense month" />
         </label>
         <button class="new-month-btn" id="newMonthBtn" type="button" aria-label="Create a new month file for the selected month" title="Create selected month"><span aria-hidden="true">+</span></button>
+        <button class="export-month-btn" id="exportMonthBtn" type="button" aria-label="Export unfinished expenses as CSV" title="Export unfinished expenses as CSV">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" /></svg>
+        </button>
       </div>
 
     </div>
@@ -1086,7 +1104,11 @@ body::after { background:radial-gradient(circle,var(--theme-dot) 0.9px,transpare
   <div class="list-section">
     <div class="list-header">
       <span class="list-title">Expenses</span>
-      <span class="list-count" id="listCount">0 entries</span>
+      <div class="list-tools">
+        <span class="list-count" id="listCount">0 entries</span>
+        <button class="bulk-done-btn" id="bulkDoneBtn" type="button" aria-pressed="false">Select expenses</button>
+        <button class="select-all-btn" id="selectAllBtn" type="button" hidden>Select all</button>
+      </div>
     </div>
     <div class="expense-list" id="expenseList">
       <div class="empty" id="emptyState">
@@ -1295,7 +1317,13 @@ async function save(msg) {
       throw new Error(data.message || res.status);
     }
     shaByMonth.set(targetMonth, data.content.sha);
-    if (selectedMonth.value === targetMonth) render();
+    if (selectedMonth.value === targetMonth) {
+      document.querySelectorAll('.row-select:checked').forEach(input => {
+        const idx = Number(input.closest('.expense-item').dataset.idx);
+        if (expenses[idx]) expenses[idx]._bulkSelected = true;
+      });
+      render();
+    }
     showToast(`Saved ${monthLabel(targetMonth)} ✓`);
   } catch (e) {
     showToast('Save failed: ' + e.message, 'error');
@@ -1357,6 +1385,56 @@ function updateSummary() {
   document.getElementById('listCount').textContent = cnt + (cnt === 1 ? ' entry' : ' entries');
 }
 
+let bulkSelectionMode = false;
+function updateBulkDoneButton() {
+  const selectedCount = document.querySelectorAll('.row-select:checked').length;
+  const button = document.getElementById('bulkDoneBtn');
+  if (!bulkSelectionMode) {
+    button.disabled = false;
+    button.textContent = 'Select expenses';
+    button.setAttribute('aria-pressed', 'false');
+    return;
+  }
+  button.disabled = selectedCount === 0;
+  document.getElementById('selectAllBtn').hidden = false;
+  document.getElementById('selectAllBtn').textContent = 'Select all';
+  button.textContent = selectedCount ? `Mark ${selectedCount} selected done` : 'Mark selected done';
+  button.setAttribute('aria-pressed', 'true');
+}
+function toggleAllExpenses(checked) {
+  document.querySelectorAll('#expenseList .row-select').forEach(input => {
+    input.checked = checked;
+    input.closest('.expense-item').classList.toggle('selected-for-bulk', checked);
+  });
+  document.getElementById('selectAllBtn').textContent = checked ? 'Clear selection' : 'Select all';
+  updateBulkDoneButton();
+}
+function toggleBulkSelection(idx, checked) {
+  const row = document.querySelector(`.expense-item[data-idx="${idx}"]`);
+  if (!row) return;
+  row.classList.toggle('selected-for-bulk', checked);
+  updateBulkDoneButton();
+}
+async function handleBulkDoneButton() {
+  if (!bulkSelectionMode) {
+    bulkSelectionMode = true;
+    document.getElementById('expenseList').classList.add('bulk-selection-mode');
+    updateBulkDoneButton();
+    showToast('Select expenses, then mark them done');
+    return;
+  }
+  const selectedRows = [...document.querySelectorAll('.row-select:checked')];
+  const indices = selectedRows.map(input => Number(input.closest('.expense-item').dataset.idx));
+  const pending = indices.filter(idx => expenses[idx] && expenses[idx].done === false);
+  if (pending.length === 0) {
+    showToast('Select unfinished expenses first', 'error');
+    return;
+  }
+  pending.forEach(idx => { expenses[idx].done = true; });
+  bulkSelectionMode = false;
+  document.getElementById('expenseList').classList.remove('bulk-selection-mode');
+  await save(`Complete ${pending.length} expenses`);
+}
 function render() {
   updateSummary();
   const list = document.getElementById('expenseList');
@@ -1375,6 +1453,9 @@ function render() {
   [...expenses].reverse().forEach((exp, revIdx) => {
     const idx = expenses.length - 1 - revIdx;
     list.appendChild(buildRow(exp, idx));
+    const row = list.lastElementChild;
+    row.querySelector('.row-select').checked = Boolean(exp._bulkSelected);
+    delete exp._bulkSelected;
   });
 }
 
@@ -1384,7 +1465,7 @@ function buildRow(exp, idx) {
   div.dataset.idx = idx;
 
   div.innerHTML = `
-    <input class="row-check" type="checkbox" ${exp.done ? 'checked' : ''} onchange="toggleDone(${idx}, this.checked)" title="Mark complete">
+    <input class="row-check row-select" type="checkbox" ${exp.done ? 'checked' : ''} aria-label="Mark ${escHtml(exp.description)} done or select for bulk completion" onchange="toggleBulkSelection(${idx}, this.checked)" title="Select expenses for bulk completion">
     <div class="pay-dot ${exp.method}"></div>
     <div style="flex:1; min-width:0;">
       <div class="expense-desc">${escHtml(exp.description)}</div>
@@ -1517,6 +1598,41 @@ document.getElementById('monthPicker').addEventListener('change', event => {
   clearMonthStatus();
   render();
   load();
+});
+function sentenceCase(value) {
+  const text = String(value ?? '').trim();
+  return text ? text.charAt(0).toLocaleUpperCase() + text.slice(1).toLocaleLowerCase() : '';
+}
+function csvCell(value) {
+  const text = String(value ?? '');
+  return '"' + text.replace(/"/g, '""') + '"';
+}
+function exportUnfinishedCsv() {
+  const rows = expenses.filter(item => item.done === false);
+  if (rows.length === 0) {
+    showToast('No unfinished expenses for this month', 'error');
+    return;
+  }
+  const columns = ['date', 'description', 'amount', 'method'];
+  const csv = [columns.map(csvCell).join(','), ...rows.map(item => columns.map(key =>
+    csvCell(key === 'description' ? sentenceCase(item[key]) : key === 'method' ? (item[key] === 'gpay' ? 'Online' : item[key] === 'cash' ? 'Cash' : item[key]) : key === 'date' ? (item.created_at ? new Date(item.created_at).toLocaleDateString('en-GB', { day:'numeric', month:'short', timeZone:'Asia/Kolkata' }).replace(/ /g, '-') : '') : item[key])
+  ).join(','))].join('\r\n');
+  const blob = new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `unfinished-expenses-${selectedMonth.value}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  showToast(`Exported ${rows.length} unfinished ${rows.length === 1 ? 'expense' : 'expenses'}`);
+}
+document.getElementById('exportMonthBtn').addEventListener('click', exportUnfinishedCsv);
+document.getElementById('bulkDoneBtn').addEventListener('click', handleBulkDoneButton);
+document.getElementById('selectAllBtn').addEventListener('click', () => {
+  const allSelected = [...document.querySelectorAll('#expenseList .row-select')].every(input => input.checked);
+  toggleAllExpenses(!allSelected);
 });
 document.getElementById('newMonthBtn').addEventListener('click', createMonth);
 document.getElementById('themeCycleBtn').addEventListener('click', cycleTheme);
