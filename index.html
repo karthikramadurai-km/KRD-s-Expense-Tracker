@@ -555,7 +555,10 @@ body::after {
   text-align: right;
 }
 
-.item-actions { display: flex; gap: 6px; }
+.item-actions { display:none; gap:6px; }
+.expense-item.actions-visible .item-actions { display:flex; }
+.expense-item:focus-within .item-actions { display:flex; }
+@media (hover:hover) { .expense-item:hover .item-actions { display:flex; } }
 
 /* ── ICON BUTTONS ── */
 .icon-btn {
@@ -1459,10 +1462,25 @@ function render() {
   });
 }
 
-function buildRow(exp, idx) {
+let rowActionPressTimer = null;
+function showRowActions(idx) {
+  const row = document.querySelector(`.expense-item[data-idx="${idx}"]`);
+  if (!row) return;
+  document.querySelectorAll('.expense-item.actions-visible').forEach(item => {
+    if (item !== row) item.classList.remove('actions-visible');
+  });
+  row.classList.add('actions-visible');
+  clearTimeout(row._actionTimer);
+  row._actionTimer = setTimeout(() => row.classList.remove('actions-visible'), 4000);
+}function buildRow(exp, idx) {
   const div = document.createElement('div');
   div.className = 'expense-item' + (exp.done ? ' done' : '');
   div.dataset.idx = idx;
+  div.addEventListener('touchstart', () => { rowActionPressTimer = setTimeout(() => showRowActions(idx), 550); }, { passive:true });
+  div.addEventListener('touchend', () => clearTimeout(rowActionPressTimer));
+  div.addEventListener('touchmove', () => clearTimeout(rowActionPressTimer));
+  div.addEventListener('touchcancel', () => clearTimeout(rowActionPressTimer));
+  div.addEventListener('contextmenu', event => { event.preventDefault(); showRowActions(idx); });
 
   div.innerHTML = `
     <input class="row-check row-select" type="checkbox" ${exp.done ? 'checked' : ''} aria-label="Mark ${escHtml(exp.description)} done or select for bulk completion" onchange="toggleBulkSelection(${idx}, this.checked)" title="Select expenses for bulk completion">
