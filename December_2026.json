@@ -326,5 +326,13 @@
     "method": "cash",
     "done": false,
     "created_at": "2026-12-09T05:02:59.935Z"
+  },
+  {
+    "id": 1796793036924.2634,
+    "description": "pudina",
+    "amount": 5,
+    "method": "cash",
+    "done": false,
+    "created_at": "2026-12-09T05:10:36.924Z"
   }
 ]
