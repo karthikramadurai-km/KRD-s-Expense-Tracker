@@ -402,7 +402,7 @@
   {
     "id": 1797067528215.066,
     "description": "Arivu Snakcs",
-    "amount": 230,
+    "amount": 380,
     "method": "gpay",
     "done": false,
     "created_at": "2026-12-12T09:25:28.215Z"
